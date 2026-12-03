@@ -307,7 +307,7 @@ export const areaIdsOf = (hass, areaId) => {
     for (const e of Object.values(hass.entities || {})) {
       // A child device (Home Assistant 2026.12) without an area of its own: its parent's
       const dev = hass.devices?.[e.device_id];
-      if ((e.area_id || dev?.area_id || hass.devices?.[dev?.via_device_id]?.area_id) === areaId) ids.push(e.entity_id);
+      if ((e.area_id || dev?.area_id || hass.devices?.[dev?.parent_device_id]?.area_id) === areaId) ids.push(e.entity_id);
     }
     cached.areas.set(areaId, ids);
   }
