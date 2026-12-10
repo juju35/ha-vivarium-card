@@ -27,16 +27,16 @@ export const BASE_STYLE = `
           flex: 0 1 auto; min-width: 0; max-width: 50%; overflow: hidden; box-sizing: border-box; line-height: 16px; }
   .chip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .warning { padding: 16px; color: color-mix(in srgb, var(--aq-warn) 50%, var(--primary-text-color)); }
-  /* Buttons as on the other ha-* cards: never filled, a light tint; the icon takes the accent color when on. */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer; font: inherit; font-size: 13px;
-         font-weight: 500; padding: 6px 12px; border-radius: 18px; min-width: 0; color: var(--primary-text-color);
-         background: var(--secondary-background-color, rgba(127,127,127,.12)); }
+  /* No filled button (ha-* charter): an outline on a see-through face, the icon in the accent color for the active one;
+     the padding is 1 px less than before the outline, so the buttons keep their size. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; font-size: 13px;
+         font-weight: 500; padding: 5px 11px; border-radius: 18px; box-sizing: border-box; min-width: 0; color: var(--primary-text-color);
+         background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
   .btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .btn .icon { color: var(--secondary-text-color); }
-  .btn.on { background: color-mix(in srgb, var(--aq-accent) 16%, transparent); color: var(--aq-accent-text); }
+  .btn:not(:disabled):hover { background: color-mix(in srgb, var(--aq-accent) 8%, transparent); border-color: color-mix(in srgb, var(--aq-accent) 40%, transparent); }
+  .btn.on { border-color: color-mix(in srgb, var(--aq-accent) 60%, transparent); color: color-mix(in srgb, var(--aq-accent) 40%, var(--primary-text-color, #212121)); }
   .btn.on .icon { color: var(--aq-accent); }
-  .btn:not(:disabled):hover { background: color-mix(in srgb, var(--aq-accent) 12%, var(--secondary-background-color, rgba(127,127,127,.12))); }
-  .btn.on:not(:disabled):hover { background: color-mix(in srgb, var(--aq-accent) 24%, transparent); }
   .btn:disabled { opacity: .45; cursor: default; }
   .btn.round { width: 36px; height: 36px; padding: 0; border-radius: 50%; flex: none; }
 
