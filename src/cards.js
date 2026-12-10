@@ -213,7 +213,8 @@ export class VivariumCard extends HTMLElement {
     // A new width (or the web font loaded): the status pill is fitted again, in the next frame.
     if (typeof ResizeObserver === "function") {
       this._resize ??= new ResizeObserver((entries) => {
-        const w = Math.round(entries.at(-1).contentRect.width);
+        // The exact width: a CSS breakpoint crossed by a fraction of a pixel changes the header too.
+        const w = entries.at(-1).contentRect.width;
         if (w === this._fitWidth) return;
         this._fitWidth = w;
         cancelAnimationFrame(this._fitFrame);
@@ -303,14 +304,14 @@ export class VivariumCard extends HTMLElement {
       const name = row.querySelector(".name");
       const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
       const title = name && getComputedStyle(name).visibility !== "hidden" ? textWidth(name) + gap : 0;
-      if (title + chip.getBoundingClientRect().width <= t.getBoundingClientRect().width + 0.5) continue;
+      if (title + chip.getBoundingClientRect().width <= t.getBoundingClientRect().width + 0.05) continue;
       t.classList.add("below");
       const banner = t.closest(".banner");
       const ground = banner?.querySelector(".ground");
       const floor = ground ? ground.getBoundingClientRect().top : banner?.getBoundingClientRect().bottom;
       const box = t.getBoundingClientRect();
       const text = chip.querySelector(".chip-text");
-      const whole = (!text || text.scrollWidth <= text.clientWidth + 0.5) && chip.getBoundingClientRect().right <= box.right + 0.5;
+      const whole = (!text || textWidth(text) <= text.getBoundingClientRect().width + 0.05) && chip.getBoundingClientRect().right <= box.right + 0.5;
       if (whole && (floor === undefined || box.bottom <= floor + 0.5)) continue;
       t.classList.add("dot-only");
     }
