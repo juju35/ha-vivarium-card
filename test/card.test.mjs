@@ -533,3 +533,43 @@ test("the area's entities are scanned once per registry, not on every state chan
   assert.notEqual(aq.areaIdsOf({ ...hass, entities: { ...hass.entities } }, areaId), first);
   assert.deepEqual(plain(aq.areaIdsOf({ ...hass, entities: undefined }, areaId)), []);
 });
+
+test("editor: the schema and labels are set again once the language's translations load", () => {
+  const ed = new aq.VivariumCardEditor();
+  ed.setConfig({ type: "custom:vivarium-card", language: "fr" });
+  const hass = makeHass();
+  ed.hass = hass;
+  const first = ed._form.schema;
+  const label = ed._form.computeLabel;
+  // A state change with nothing new: the form is left alone.
+  ed.hass = hass;
+  assert.equal(ed._form.schema, first);
+  // The French table filled in after a first render (as when its file loads): new schema and label function.
+  const saved = aq.STRINGS.fr.theme_auto;
+  aq.STRINGS.fr.theme_auto = "Automatique (chargé)";
+  try {
+    ed.hass = hass;
+    assert.notEqual(ed._form.schema, first);
+    assert.notEqual(ed._form.computeLabel, label);
+    assert.ok(JSON.stringify(ed._form.schema).includes("Automatique (chargé)"));
+  } finally {
+    aq.STRINGS.fr.theme_auto = saved;
+  }
+});
+
+test("charter: no filled button — an outline on a see-through face, at rest and on, on both cards and in the popup", () => {
+  const popup = newCard(freshConfig);
+  click(popup, { action: "filter", entity: "switch.classicvario_pump" });
+  assert.match(html(popup), /data-action="confirm_cancel"/);
+  for (const card of [newCard(), newCard(reefConfig, makeHass(), aq.VivariumMiniCard), popup]) {
+    const css = html(card).replace(/<\/?style>/g, "");
+    for (const [, sel, body] of css.matchAll(/([^{}]*\.btn[^{}]*)\{([^}]*)\}/g)) {
+      if (/:hover/.test(sel)) continue;
+      const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+      if (bg) assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+    }
+    const btn = css.match(/\.btn \{([^}]*)\}/)[1];
+    assert.match(btn, /border: 1px solid color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\)/);
+    assert.match(css, /\.btn\.on \{ border-color: color-mix\(in srgb, var\(--aq-accent\) 60%, transparent\); color: color-mix\(in srgb, var\(--aq-accent\) 40%/);
+  }
+});

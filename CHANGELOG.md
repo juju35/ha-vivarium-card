@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.10 - 2026-12-10
+
+### Fixes
+- Translations: a card built before its language had loaded (masonry view, a cached view, a cold start of the Home Assistant app) now switches to its language once the file is in, instead of staying in English; a language file that fails to load is fetched again a few times; the language picked in Home Assistant is fetched at once too. The visual editor's labels and options follow as well.
+- Buttons (equipment controls, popup Cancel / confirm): an outline on a see-through face instead of a tinted face, the active one outlined and written in the accent color, as on the other ha-* cards; same size.
+
 ## 1.0.9 - 2026-12-10
 
 ### Fixes

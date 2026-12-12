@@ -135,7 +135,6 @@ export class VivariumEditorBase extends HTMLElement {
     const toggles = this.constructor.toggles;
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (s) => this._label(s.name);
       this._form.computeHelper = (s) => this._helper(s.name);
       this._form.addEventListener("value-changed", (ev) => this._changed(ev));
       this.appendChild(this._form);
@@ -148,10 +147,15 @@ export class VivariumEditorBase extends HTMLElement {
       this._dataFor = this._config;
       this._form.data = data;
     }
-    const l = lang(this._hass, this._config);
-    if (this._schemaLang !== l) {
-      this._schemaLang = l;
-      this._form.schema = this._schema();
+    // The schema carries translated option labels: it is set again when they change too, e.g. once the language's
+    // translations have loaded after a first render in English, with a new label function so that the field names
+    // are translated again as well.
+    const schema = this._schema();
+    const schemaKey = JSON.stringify([lang(this._hass, this._config), schema]);
+    if (this._schemaKey !== schemaKey) {
+      this._schemaKey = schemaKey;
+      this._form.computeLabel = (s) => this._label(s.name);
+      this._form.schema = schema;
     }
   }
 }
