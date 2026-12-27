@@ -9,6 +9,7 @@ import { chromium } from "playwright";
 import { areas, devices, entities, NOW, states } from "./mock-states.mjs";
 import { unchanged } from "./pixels.mjs";
 import { gifs, shots } from "./screenshot-list.mjs";
+import { mine } from "./shard.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 mkdirSync(`${root}screenshots`, { recursive: true });
@@ -114,7 +115,7 @@ const browser = await chromium.launch({
 });
 // ONLY=<regexp>: only the captures whose file name matches (while working on one scene).
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
-for (const s of shots.filter((x) => !only || only.test(x.file))) {
+for (const s of shots.filter((x) => !only || only.test(x.file)).filter(mine)) {
   const { page, context } = await openCard(browser, s);
   for (const sel of s.clicks || []) {
     // A mouse click (detail 1), not .click(): a keyboard-like click would move the focus and show its ring.
@@ -197,7 +198,7 @@ async function makeGif(browser, gif, { fps = 10, seconds = 8 } = {}) {
   keep(out, `${gif.file}.gif`);
 }
 
-for (const g of gifs.filter((x) => !only || only.test(x.file))) await makeGif(browser, g);
+for (const g of gifs.filter((x) => !only || only.test(x.file)).filter(mine)) await makeGif(browser, g);
 await browser.close();
 rmSync(work, { recursive: true });
 
