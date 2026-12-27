@@ -290,11 +290,22 @@ export class VivariumCard extends HTMLElement {
     if (this._confirm) this.shadowRoot.querySelector?.('.modal [data-action="confirm_cancel"]')?.focus({ preventScroll: true });
   }
 
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
+  _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
   // The header's status pill goes right after the title, on its row, only while the whole title and the pill's
   // whole label fit there; otherwise it takes a line of its own under the subtitle (.below, the subtitle on one
   // line). When that does not fit above the substrate strip, the pill keeps its dot alone (.dot-only, its label in
   // its tooltip and for screen readers). Measured after each render and on each new width, in every language.
-  _fitPill() {
+  _measurePill() {
     if (!this.isConnected) return;
     for (const t of this.shadowRoot?.querySelectorAll?.(".titles") || []) {
       const row = t.querySelector(":scope > .title-row");
