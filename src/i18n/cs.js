@@ -111,6 +111,7 @@ export default {
   entities: "Entity",
   show_title: "Název",
   show_subtitle: "Podtitul",
+  animations: "Animace",
   illustration: "Ilustrace",
   show_equipment: "Vybavení",
   show_quality: "Kvalita vody",

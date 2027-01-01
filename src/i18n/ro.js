@@ -111,6 +111,7 @@ export default {
   entities: "Entități",
   show_title: "Titlu",
   show_subtitle: "Subtitlu",
+  animations: "Animații",
   illustration: "Ilustrație",
   show_equipment: "Echipamente",
   show_quality: "Calitatea apei",

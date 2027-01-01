@@ -111,6 +111,7 @@ export default {
   entities: "Entiteter",
   show_title: "Titel",
   show_subtitle: "Undertitel",
+  animations: "Animationer",
   illustration: "Illustration",
   show_equipment: "Udstyr",
   show_quality: "Vandkvalitet",

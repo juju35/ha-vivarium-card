@@ -111,6 +111,7 @@ export default {
   entities: "Объекты",
   show_title: "Заголовок",
   show_subtitle: "Подзаголовок",
+  animations: "Анимации",
   illustration: "Иллюстрация",
   show_equipment: "Оборудование",
   show_quality: "Качество воды",
