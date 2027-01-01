@@ -111,6 +111,7 @@ export default {
   entities: "Entiteti",
   show_title: "Naslov",
   show_subtitle: "Podnaslov",
+  animations: "Animacije",
   illustration: "Ilustracija",
   show_equipment: "Oprema",
   show_quality: "Kvalitet vode",

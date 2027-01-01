@@ -111,6 +111,7 @@ export default {
   entities: "Οντότητες",
   show_title: "Τίτλος",
   show_subtitle: "Υπότιτλος",
+  animations: "Κινούμενα σχέδια",
   illustration: "Εικονογράφηση",
   show_equipment: "Εξοπλισμός",
   show_quality: "Ποιότητα νερού",

@@ -111,6 +111,7 @@ export default {
   entities: "Entitások",
   show_title: "Cím",
   show_subtitle: "Alcím",
+  animations: "Animációk",
   illustration: "Illusztráció",
   show_equipment: "Berendezések",
   show_quality: "Vízminőség",

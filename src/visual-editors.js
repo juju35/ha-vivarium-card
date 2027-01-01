@@ -166,6 +166,7 @@ export class VivariumCardEditor extends VivariumEditorBase {
       ["show_title", true],
       ["show_subtitle", true],
       ["illustration", true],
+      ["animations", true],
       ["show_equipment", true],
       ["show_quality", true],
       ["show_advice", true],

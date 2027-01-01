@@ -111,6 +111,7 @@ export default {
   entities: "Entities",
   show_title: "Title",
   show_subtitle: "Subtitle",
+  animations: "Animations",
   illustration: "Illustration",
   show_equipment: "Equipment",
   show_quality: "Water quality",

@@ -111,6 +111,7 @@ export default {
   entities: "Entītijas",
   show_title: "Virsraksts",
   show_subtitle: "Apakšvirsraksts",
+  animations: "Animācijas",
   illustration: "Ilustrācija",
   show_equipment: "Aprīkojums",
   show_quality: "Ūdens kvalitāte",
